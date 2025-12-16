@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Вход в систему</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}" />
+</head>
+<body>
+<div class="container">
+    <h1>Вход в систему управления домашними заданиями</h1>
+
+    <!-- Сообщение об ошибке, если логин/пароль неверные -->
+    <div th:if="${param.error}" class="error-message">
+        Неверный логин или пароль!
+    </div>
+
+    <!-- Сообщение после логаута -->
+    <div th:if="${param.logout}" class="success-message">
+        Вы успешно вышли из системы.
+    </div>
+
+    <form th:action="@{/login}" method="post" class="login-form">
+        <div class="form-group">
+            <label for="username">Логин:</label>
+            <input type="text" id="username" name="username" required autofocus />
+        </div>
+
+        <div class="form-group">
+            <label for="password">Пароль:</label>
+            <input type="password" id="password" name="password" required />
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-save">Войти</button>
+        </div>
+    </form>
+
+    <p class="register-link">
+        Нет аккаунта? <a th:href="@{/register}">Зарегистрироваться</a>
+    </p>
+</div>
+</body>
+</html>

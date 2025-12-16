@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${lesson.id} ? 'Редактирование занятия' : 'Новое занятие'">Форма</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}" />
+</head>
+<body>
+<div class="container">
+    <h1 th:text="${lesson.id} ? 'Редактирование занятия' : 'Новое занятие'"></h1>
+
+    <form th:action="@{/save}" th:object="${lesson}" method="post">
+        <input type="hidden" th:field="*{id}" />
+
+        <label>Предмет:</label>
+        <input type="text" th:field="*{subject}" required placeholder="Например: Математика" />
+
+        <label>Преподаватель:</label>
+        <input type="text" th:field="*{teacher}" required placeholder="Например: Иванов И.И." />
+
+        <label>День недели:</label>
+        <input type="text" th:field="*{weekday}" required placeholder="Например: Понедельник" />
+
+        <button type="submit" class="btn btn-save">Сохранить</button>
+        <a th:href="@{/}" class="btn btn-cancel">Отмена</a>
+    </form>
+</div>
+</body>
+</html>

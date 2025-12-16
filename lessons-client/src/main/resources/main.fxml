@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.client.LessonClientController"
+      spacing="20" alignment="CENTER">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <TableView fx:id="tableView" onMouseClicked="#selectLesson">
+        <columns>
+            <TableColumn fx:id="idColumn" text="ID" prefWidth="80"/>
+            <TableColumn fx:id="subjectColumn" text="Предмет" prefWidth="250"/>
+            <TableColumn fx:id="teacherColumn" text="Преподаватель" prefWidth="200"/>
+            <TableColumn fx:id="weekdayColumn" text="День недели" prefWidth="150"/>
+        </columns>
+    </TableView>
+
+    <GridPane hgap="10" vgap="15">
+        <columnConstraints>
+            <ColumnConstraints hgrow="SOMETIMES"/>
+            <ColumnConstraints hgrow="SOMETIMES"/>
+        </columnConstraints>
+
+        <Label text="Предмет:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="subjectField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Преподаватель:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="teacherField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="День недели:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="weekdayField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <HBox spacing="15" alignment="CENTER">
+        <Button text="Добавить" onAction="#addLesson"/>
+        <Button text="Обновить" onAction="#updateLesson"/>
+        <Button text="Удалить" onAction="#deleteLesson"/>
+    </HBox>
+</VBox>
